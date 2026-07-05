@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benjitaught.github.io/jpg-benji/sitemap.xml
