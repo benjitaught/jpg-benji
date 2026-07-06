@@ -92,6 +92,19 @@ h1, h2, h3 {
   margin: 0 auto;
 }
 
+.hero.has-photo {
+  max-width: none;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero.has-photo > * {
+  max-width: var(--max-w);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
 .hero-kicker {
   color: var(--accent);
   text-transform: uppercase;
@@ -167,6 +180,11 @@ section { padding: 5rem 5vw; }
 }
 
 .gallery-item.tall { grid-row: span 2; }
+.gallery-item.wide { grid-column: span 2; grid-row: span 2; }
+
+@media (max-width: 640px) {
+  .gallery-item.wide { grid-column: span 1; grid-row: span 1; }
+}
 
 .gallery-item img {
   width: 100%;
@@ -193,6 +211,8 @@ section { padding: 5rem 5vw; }
 .gallery-item:hover figcaption { opacity: 1; }
 
 /* ---------- Lightbox ---------- */
+.lightbox[hidden] { display: none; }
+
 .lightbox {
   position: fixed;
   inset: 0;
@@ -242,6 +262,18 @@ section { padding: 5rem 5vw; }
 .about, .contact { max-width: 720px; margin: 0 auto; text-align: center; }
 
 .about p { color: var(--text-dim); margin-top: 1.25rem; font-size: 1.05rem; }
+
+.about-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 2rem auto 0.5rem;
+  border: 2px solid var(--accent);
+}
+
+.about a { border-bottom: 1px solid transparent; }
+.about a:hover { border-bottom-color: var(--accent); }
 
 .about blockquote {
   margin-top: 2rem;
