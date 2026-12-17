@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Shoot | JPG Benji</title>
+<meta name="description" content="Request a quote for photography, video, drone or content. Quotes within 24 hours.">
+<link rel="canonical" href="https://jpgbenji.com/book.html">
+<link rel="icon" href="assets/camera.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book a Shoot | JPG Benji">
+<meta property="og:description" content="Request a quote for photography, video, drone or content. Quotes within 24 hours.">
+<meta property="og:url" content="https://jpgbenji.com/book.html">
+<meta property="og:image" content="https://jpgbenji.com/assets/photos/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<main>
+<div class="page-hero"><span class="kicker">Book a shoot</span><h1>Tell me the plan.</h1><p class="lead">Takes about 2 minutes. You get a clear quote within 24 hours. Prefer to talk? Text <a href="sms:+17634478781">763-447-8781</a> or email <a href="mailto:jpgbenji@gmail.com">jpgbenji@gmail.com</a>.</p></div>
+<section style="padding-top:1rem"><div class="wrap">
+<form class="form" data-form data-subject="New quote request" data-ok="Got it. I will reply with a quote within 24 hours. Check your spam folder just in case.">
+  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+  <fieldset><legend>You</legend>
+    <div class="row two"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email"></label></div>
+    <div class="row two"><label>Phone<input type="tel" name="phone" autocomplete="tel"></label><label>Best way to reach you<select name="contact_preference"><option>Text</option><option>Email</option><option>Call</option></select></label></div>
+    <label>Company, venue or brand (if any)<input name="company"></label>
+  </fieldset>
+  <fieldset><legend>The shoot</legend>
+    <label>What do you need?<select name="service" data-driver required><option value="Portrait or personal brand">Portrait or personal brand</option><option value="Talent or artist portfolio">Talent or artist portfolio</option><option value="Venue or hospitality">Venue or hospitality</option><option value="Event coverage">Event coverage</option><option value="Car shoot">Car shoot</option><option value="Real estate">Real estate</option><option value="Wedding or engagement">Wedding or engagement</option><option value="Drone">Drone</option><option value="Content day or brand content">Content day or brand content</option><option value="Video or reels">Video or reels</option><option value="Monthly retainer">Monthly retainer</option><option value="Request portfolio samples">Request portfolio samples</option><option value="Something else">Something else</option></select></label>
+    <div class="row two"><label>Date (or range)<input name="date" placeholder="Dec 20, or flexible in January"></label><label>City and location<input name="location" placeholder="Wynwood, Miami"></label></div>
+    <label>Estimated hours<select name="hours"><option value="">Not sure</option><option>1</option><option>2</option><option>3 to 4</option><option>5 to 8</option><option>Multi day</option></select></label>
+  </fieldset>
+
+  <fieldset data-show="Venue or hospitality"><legend>Venue details</legend>
+    <div class="row two"><label>Venue name<input name="venue_name"></label><label>Venue type<select name="venue_type"><option>Bar or club</option><option>Restaurant</option><option>Hotel or stay</option><option>Retail</option><option>Other</option></select></label></div>
+    <label>Want ongoing monthly content?<select name="venue_ongoing"><option>Just one shoot</option><option>Interested in monthly</option></select></label>
+  </fieldset>
+  <fieldset data-show="Event coverage"><legend>Event details</legend>
+    <div class="row two"><label>Event name<input name="event_name"></label><label>Start and end time<input name="event_time" placeholder="8 PM to midnight"></label></div>
+    <div class="row two"><label>Expected attendance<input name="attendance"></label><label>Need sponsor shots?<select name="sponsors"><option>No</option><option>Yes</option></select></label></div>
+    <label>Delivery speed<select name="delivery_speed"><option>Standard, 5 to 7 days</option><option>Rush, 48 hours</option><option>Same day teaser</option></select></label>
+  </fieldset>
+  <fieldset data-show="Real estate"><legend>Property details</legend>
+    <div class="row two"><label>Property address<input name="property_address"></label><label>Approx square feet<input name="sqft"></label></div>
+    <label>Anything else needed?<select name="re_extras"><option>Photos only</option><option>Photos and drone</option><option>Photos, drone and video</option><option>Full bundle with 360 tour</option></select></label>
+  </fieldset>
+  <fieldset data-show="Wedding or engagement"><legend>Wedding details</legend>
+    <div class="row two"><label>Partner names<input name="couple_names"></label><label>Venue<input name="wedding_venue"></label></div>
+    <div class="row two"><label>Guest count<input name="guest_count"></label><label>Hours of coverage<input name="coverage_hours"></label></div>
+  </fieldset>
+  <fieldset data-show="Car shoot"><legend>Car details</legend>
+    <div class="row two"><label>Make and model<input name="car_model"></label><label>Number of cars<input name="car_count"></label></div>
+  </fieldset>
+  <fieldset data-show="Talent or artist portfolio"><legend>About you</legend>
+    <label>Your craft<input name="craft" placeholder="Artist, model, DJ, chef"></label>
+    <label>Social link<input name="social_link"></label>
+  </fieldset>
+  <fieldset data-show="Monthly retainer,Content day or brand content,Video or reels"><legend>Content goals</legend>
+    <label>Where will the content be posted?<input name="platforms" placeholder="Instagram, TikTok, YouTube"></label>
+    <label>How often do you want to post?<input name="post_frequency"></label>
+  </fieldset>
+
+  <fieldset><legend>Deliverables</legend>
+    <div class="checks"><label class="check"><input type="checkbox" name="deliverables" value="Edited photos"> Edited photos</label><label class="check"><input type="checkbox" name="deliverables" value="Short form reels"> Short form reels</label><label class="check"><input type="checkbox" name="deliverables" value="Longer video"> Longer video</label><label class="check"><input type="checkbox" name="deliverables" value="Drone"> Drone</label><label class="check"><input type="checkbox" name="deliverables" value="360 or 3D tour"> 360 or 3D tour</label><label class="check"><input type="checkbox" name="deliverables" value="Raw footage"> Raw footage</label><label class="check"><input type="checkbox" name="deliverables" value="Not sure yet"> Not sure yet</label></div>
+  </fieldset>
+  <fieldset><legend>Usage</legend>
+    <div class="checks"><label class="check"><input type="checkbox" name="usage" value="Organic social"> Organic social</label><label class="check"><input type="checkbox" name="usage" value="Website"> Website</label><label class="check"><input type="checkbox" name="usage" value="Paid ads"> Paid ads</label><label class="check"><input type="checkbox" name="usage" value="Print"> Print</label><label class="check"><input type="checkbox" name="usage" value="Not sure"> Not sure</label></div>
+  </fieldset>
+  <div class="row two"><label>Budget range<select name="budget"><option value="">Not sure</option><option>Under $500</option><option>$500 to $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 plus</option></select></label>
+  <label>How did you hear about me?<input name="referral"></label></div>
+  <label>Anything else I should know?<textarea name="details" placeholder="Vibe, references, shot ideas, timing, parking, who is on site"></textarea></label>
+  <button class="btn btn-primary" type="submit">Request my quote</button>
+  <div class="form-msg" role="status"></div>
+</form>
+</div></section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

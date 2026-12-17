@@ -1,56 +1,45 @@
-# JPG Benji — Photography Portfolio & Print Shop
+# JPG Benji: photography and content business site
 
-Photography and drone portfolio for Benjamin "Benji" Smith, with a built-in print shop.
-Pure static site — no build step, free to host on GitHub Pages.
-
-**Live site:** https://benjitaught.github.io/jpg-benji/
+Static site, no build step. Hosted free on GitHub Pages. Domain: jpgbenji.com.
 
 ## Pages
-
-| Page | Purpose |
+| Page | What it does |
 |---|---|
-| `index.html` | Portfolio — hero, filterable gallery with lightbox, about, booking contact |
-| `shop.html` | Print shop — products rendered from `js/products.js` |
-| `links.html` | Link-in-bio page — put this URL in your Instagram/TikTok bio |
+| index.html | Signature intro, hero, 9 categories, services, packages, CTA |
+| portfolio.html | Filterable gallery with lightbox, all 9 categories |
+| services.html | What Benji offers for people, venues, talent, events, cars, real estate, weddings, drone |
+| pricing.html | Packages, full rate card, terms, FAQ |
+| book.html | Quote request form (fields change by service) |
+| forms.html | Model release, property and venue release, agreement acceptance (typed e-signature) |
+| about.html | Bio and gear |
+| shop.html | Print shop (prices from the JPG Benji Pricing Structure sheet) |
+| links.html | Link in bio page |
 
-## How to add your real photos
+## Make the domain work (fixes the SSL error)
+1. Repo Settings > Pages > Custom domain: `jpgbenji.com` (the CNAME file in this repo already says so). Tick Enforce HTTPS once it appears.
+2. At the domain registrar set DNS: four A records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a CNAME for `www` pointing to `benjitaught.github.io`.
+3. Wait up to an hour for the certificate. The SSL mismatch error means the domain points at GitHub but Pages does not know about it yet.
 
-1. Drop your images into `assets/photos/` (JPGs under ~500KB each load fastest — export at ~2000px on the long edge).
-2. In `index.html`, find the `gallery-grid` section and swap the `src`, `alt`, and caption on each `<figure>`. Add `class="gallery-item tall"` for vertical shots.
-3. The `data-category` attribute (`drone`, `portrait`, `street`, `nature`) controls the filter buttons.
+## Make forms deliver
+Forms post to FormSubmit and land in jpgbenji@gmail.com. The first submission sends a one time activation email to that inbox. Click the link once. To use another service, change `formEndpoint` in `js/config.js`.
 
-The current SVG files are placeholders — delete them once your real shots are in.
+## Replace the signature
+`assets/signature.svg` is a placeholder. Drop in Benji's handwritten signature (transparent PNG or SVG, light colored) with the same filename, or change the `img` tags. It is used as the logo, the intro animation and the link in bio page.
 
-## How to sell prints (Stripe Payment Links)
+## Add photos
+1. Export at about 1800px on the long edge, JPG, under 400KB.
+2. Put the file in `assets/photos/`.
+3. In `portfolio.html` copy a `<figure class="gallery-item" data-category="...">` line. Categories: cars, portraits, drone, talent, bts, events, realestate, weddings, engagements. Use `wide` or `tall` classes for bigger tiles.
+4. Categories with no photos show a "gallery on request" card. Once a category has photos it stops showing that card automatically (delete the matching `.gallery-empty` block if you want it gone).
+5. To give a category tile on the home page a cover, edit `CATS` in the generator or edit the tile in `index.html`.
 
-Each product's **Buy** button opens a Stripe Payment Link — Stripe hosts the checkout,
-takes the payment, and emails you the order. No backend needed.
+## Print shop checkout
+Create Stripe Payment Links and paste them into `PAYMENT_LINKS` in `js/products.js` with the key `Edition|Size`. Until then the button opens a prefilled order email.
 
-1. Create a free account at https://stripe.com (if you don't have one).
-2. In the Stripe dashboard: **Product catalog → Add product** (name, price, photo).
-3. Then **Payment Links → New**, pick the product, enable "Collect shipping address", and copy the link.
-4. Paste it into the matching product's `paymentLink` field in `js/products.js`.
+## Mobile
+Any long card list is a swipeable scroll snap carousel on phones (dots plus View all). To make a new one, add `data-cx="Label"`, and optionally `data-cx-all="page.html"` and `data-cx-label="View all"`, to the grid container.
 
-Until a `paymentLink` is filled in, the button falls back to "Order by email" (pre-filled email to you), so the shop works from day one.
-
-**Fulfillment tip:** you don't need inventory — services like Printful, Prodigi, or your local print lab can print and ship per order.
-
-**Upgrade path:** if you later want a real cart, discount codes, etc., Snipcart or Shopify's Buy Button drop into this same static site with a few lines of code.
-
-## Social media checklist (where your traffic comes from)
-
-- Put `https://benjitaught.github.io/jpg-benji/links.html` in your Instagram/TikTok bios.
-- Replace the `#` placeholder social URLs in `index.html` and `links.html` with your real profiles.
-- The Open Graph tags are already set up, so shared links show a proper preview card. Replace `assets/photos/og-card.svg` with a real 1200×630 JPG of your best shot for maximum effect (and update the `og:image` tags to point at it).
-
-## Deploying changes
-
-```bash
-git add -A && git commit -m "Update photos/products" && git push
+## Deploy
 ```
-
-GitHub Pages redeploys automatically within a minute or two.
-
-## Custom domain later
-
-When you buy a domain (e.g. jpgbenji.com): repo **Settings → Pages → Custom domain**, then update the `canonical`/`og:url` tags and `sitemap.xml` to the new domain.
+git add -A && git commit -m "Update" && git push
+```
