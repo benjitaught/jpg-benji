@@ -94,7 +94,8 @@
     document.querySelectorAll(".gallery-empty").forEach(function (el) { el.hidden = el.dataset.category !== f; });
   }
   fbs.forEach(function (b) { b.addEventListener("click", function () { applyFilter(b.dataset.filter); history.replaceState(null, "", "#" + b.dataset.filter); }); });
-  if (fbs.length && location.hash) { var h = location.hash.slice(1); if (document.querySelector('.filter-btn[data-filter="' + h + '"]')) applyFilter(h); }
+  function fromHash() { var h = location.hash.slice(1); if (h && document.querySelector('.filter-btn[data-filter="' + h + '"]')) applyFilter(h); }
+  if (fbs.length) { fromHash(); window.addEventListener("hashchange", fromHash); }
 
   var lb = document.getElementById("lightbox");
   if (lb && items.length) {
